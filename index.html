@@ -7,23 +7,26 @@
 <meta name="description" content="Mleko is Ahmedabad's cozy specialty coffee house serving handcrafted coffee, artisan bagels, sandwiches, desserts, and fresh bakery items.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<div class="grain" aria-hidden="true"></div>
 
 <!-- ===== Header ===== -->
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
     <a href="#hero" class="logo">Mleko</a>
     <nav class="main-nav" id="mainNav">
-      <a href="#about">About</a>
-      <a href="#signature">Menu</a>
-      <a href="#coffee">Coffee</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#visit">Visit Us</a>
+      <a href="#about"><span>About</span></a>
+      <a href="#signature"><span>Menu</span></a>
+      <a href="#coffee"><span>Coffee</span></a>
+      <a href="#gallery"><span>Gallery</span></a>
+      <a href="#visit"><span>Visit Us</span></a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <a href="tel:+919316813152" class="btn btn-ghost header-cta">Order Online</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -31,37 +34,44 @@
 
 <!-- ===== Section 1: Hero ===== -->
 <section class="hero" id="hero">
-  <div class="hero-media" aria-hidden="true">
-    <!-- Placeholder for hero background: swap with the milkshake photo -->
-    <div class="hero-illustration">
-      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="200" cy="200" r="180" fill="none" stroke="#F8F6F2" stroke-opacity="0.25" stroke-width="1"/>
-        <path d="M140 150h120l-14 150a16 16 0 0 1-16 14h-60a16 16 0 0 1-16-14z" fill="none" stroke="#F8F6F2" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M150 150c6-30 20-42 20-62" fill="none" stroke="#F8F6F2" stroke-width="2" stroke-linecap="round"/>
-        <path d="M200 150c6-34 22-46 18-70" fill="none" stroke="#F8F6F2" stroke-width="2" stroke-linecap="round"/>
-        <path d="M250 150c-2-28-16-40-14-58" fill="none" stroke="#F8F6F2" stroke-width="2" stroke-linecap="round"/>
-        <path d="M150 190h100" stroke="#F8F6F2" stroke-width="1.5" stroke-opacity="0.6"/>
-        <ellipse cx="200" cy="150" rx="60" ry="10" fill="none" stroke="#F8F6F2" stroke-width="2"/>
-      </svg>
-    </div>
-  </div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content reveal">
-    <h1>Crafted Coffee. Fresh Bakes. Good Conversations.</h1>
-    <p>Ahmedabad's cozy specialty coffee house serving handcrafted coffee, artisan bagels, sandwiches, desserts, and fresh bakery items.</p>
-    <div class="hero-buttons">
+  <div class="hero-media" id="heroMedia" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="eyebrow eyebrow-light reveal-line">Ahmedabad &middot; Specialty Coffee House &amp; Bakery</p>
+    <h1 class="hero-title">
+      <span class="reveal-line">Crafted Coffee.</span>
+      <span class="reveal-line">Fresh Bakes.</span>
+      <span class="reveal-line accent-italic">Good Conversations.</span>
+    </h1>
+    <p class="hero-sub reveal-line">Ahmedabad's cozy specialty coffee house serving handcrafted coffee, artisan bagels, sandwiches, desserts, and fresh bakery items.</p>
+    <div class="hero-buttons reveal">
       <a href="#signature" class="btn btn-primary">View Menu</a>
       <a href="#visit" class="btn btn-outline">Visit Us</a>
     </div>
+    <div class="hero-badges reveal">
+      <span class="badge"><svg viewBox="0 0 24 24" class="badge-icon"><path d="M4 9h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 10h2a3 3 0 0 1 0 6h-2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Handcrafted Daily</span>
+      <span class="badge" id="openBadge"><svg viewBox="0 0 24 24" class="badge-icon"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="openBadgeText">8 AM &ndash; 12 AM Daily</span></span>
+    </div>
   </div>
+  <a href="#about" class="scroll-cue" aria-label="Scroll to content">
+    <span></span>
+  </a>
 </section>
 
 <!-- ===== Section 2: About ===== -->
 <section class="about" id="about">
-  <div class="container narrow reveal">
-    <span class="eyebrow">Our Story</span>
-    <h2>About Mleko</h2>
-    <p>Mleko is a cozy neighborhood café where great coffee meets freshly baked food. Whether you're here to work, catch up with friends, or enjoy a quiet coffee break, every visit is designed to feel comfortable and memorable.</p>
+  <div class="container about-inner">
+    <div class="about-visual reveal" aria-hidden="true">
+      <div class="about-photo">
+        <div class="photo-frame photo-latte"></div>
+      </div>
+      <span class="about-mark">M</span>
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">Our Story</span>
+      <h2>A café built around <em>slow mornings</em> and good company.</h2>
+      <p>Mleko is a cozy neighborhood café where great coffee meets freshly baked food. Whether you're here to work, catch up with friends, or enjoy a quiet coffee break, every visit is designed to feel comfortable and memorable.</p>
+      <div class="about-divider"><span></span></div>
+    </div>
   </div>
 </section>
 
@@ -72,12 +82,11 @@
       <span class="eyebrow">Fan Favorites</span>
       <h2>Signature Items</h2>
     </div>
-    <div class="card-grid">
+    <div class="bento-grid">
 
-      <article class="item-card reveal">
-        <div class="item-media grad-1">
-          <svg viewBox="0 0 100 100" class="item-icon"><path d="M32 34h36l-5 46a6 6 0 0 1-6 5H43a6 6 0 0 1-6-5z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M40 34c2-10 8-13 8-22M50 34c2-12 9-15 7-24M60 34c-1-9-6-12-5-19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="34" rx="20" ry="4" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-        </div>
+      <article class="item-card item-feature reveal">
+        <div class="item-media photo-shake"></div>
+        <div class="item-scrim"></div>
         <div class="item-body">
           <h3>Chocolate Freak Shake</h3>
           <p>A decadent chocolate milkshake piled high with indulgent toppings.</p>
@@ -85,9 +94,8 @@
       </article>
 
       <article class="item-card reveal">
-        <div class="item-media grad-2">
-          <svg viewBox="0 0 100 100" class="item-icon"><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 40c8 5 32 5 40 0M30 60c8-5 32-5 40 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </div>
+        <div class="item-media photo-bagel"></div>
+        <div class="item-scrim"></div>
         <div class="item-body">
           <h3>Pesto Mozzarella Bagel</h3>
           <p>Toasted bagel layered with basil pesto and melted mozzarella.</p>
@@ -95,9 +103,8 @@
       </article>
 
       <article class="item-card reveal">
-        <div class="item-media grad-3">
-          <svg viewBox="0 0 100 100" class="item-icon"><rect x="22" y="38" width="56" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M22 50h56" stroke="currentColor" stroke-width="2"/><path d="M28 70c4-4 8-4 12 0s8 4 12 0 8-4 12 0 8 4 12 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-        </div>
+        <div class="item-media photo-sandwich"></div>
+        <div class="item-scrim"></div>
         <div class="item-body">
           <h3>Grilled Sandwich &amp; Fries</h3>
           <p>Golden grilled sandwich served hot with a side of crispy fries.</p>
@@ -105,9 +112,8 @@
       </article>
 
       <article class="item-card reveal">
-        <div class="item-media grad-4">
-          <svg viewBox="0 0 100 100" class="item-icon"><path d="M28 44h44v22a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="26" y="38" width="48" height="8" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M38 44v28M50 44v28M62 44v28" stroke="currentColor" stroke-width="2"/></svg>
-        </div>
+        <div class="item-media photo-cheesecake"></div>
+        <div class="item-scrim"></div>
         <div class="item-body">
           <h3>Classic Cheesecake</h3>
           <p>Rich, creamy cheesecake on a buttery biscuit base.</p>
@@ -120,55 +126,43 @@
 
 <!-- ===== Section 4: Coffee ===== -->
 <section class="coffee" id="coffee">
+  <div class="coffee-media photo-latte-wide" aria-hidden="true"></div>
+  <div class="coffee-scrim" aria-hidden="true"></div>
+  <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="container coffee-inner">
-    <div class="coffee-media reveal" aria-hidden="true">
-      <div class="coffee-illustration">
-        <svg viewBox="0 0 200 200">
-          <path d="M50 80h90v50a30 30 0 0 1-30 30H80a30 30 0 0 1-30-30z" fill="none" stroke="#F8F6F2" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M140 95h14a16 16 0 0 1 0 32h-14" fill="none" stroke="#F8F6F2" stroke-width="2.5"/>
-          <path d="M65 80c3-14 14-18 14-30M85 80c3-16 16-20 12-34M105 80c3-14 14-18 14-30" fill="none" stroke="#F8F6F2" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
     <div class="coffee-content reveal">
-      <span class="eyebrow">Our Craft</span>
-      <h2>Brewed with Precision</h2>
+      <span class="eyebrow eyebrow-light">Our Craft</span>
+      <h2>Brewed with <em>Precision</em></h2>
       <p>From Flat Whites and Cappuccinos to Cold Brews and Signature Lattes, every cup is prepared using premium beans for a rich and balanced flavor.</p>
+      <div class="coffee-tags">
+        <span>Flat White</span>
+        <span>Cappuccino</span>
+        <span>Cold Brew</span>
+        <span>Signature Latte</span>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ===== Section 5: Why Choose Mleko ===== -->
 <section class="why" id="why">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">The Mleko Difference</span>
-      <h2>Why Choose Mleko</h2>
-    </div>
-    <div class="why-grid">
-      <div class="why-item reveal">
-        <div class="why-icon">
-          <svg viewBox="0 0 60 60"><path d="M14 24h28v14a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 27h6a7 7 0 0 1 0 14h-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
-        </div>
-        <h3>Specialty Coffee</h3>
+  <div class="section-head reveal">
+    <span class="eyebrow">The Mleko Difference</span>
+    <h2>Why Choose Mleko</h2>
+  </div>
+  <div class="marquee reveal" aria-hidden="false">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="why-pill">&#10003; Specialty Coffee</span>
+        <span class="why-pill">&#10003; Fresh Bakery</span>
+        <span class="why-pill">&#10003; Cozy Workspace</span>
+        <span class="why-pill">&#10003; Friendly Atmosphere</span>
       </div>
-      <div class="why-item reveal">
-        <div class="why-icon">
-          <svg viewBox="0 0 60 60"><ellipse cx="30" cy="20" rx="16" ry="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 20v12c0 4 7 7 16 7s16-3 16-7V20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 32v8c0 4 7 7 16 7s16-3 16-7v-8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
-        </div>
-        <h3>Fresh Bakery</h3>
-      </div>
-      <div class="why-item reveal">
-        <div class="why-icon">
-          <svg viewBox="0 0 60 60"><rect x="12" y="30" width="36" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 30v-4a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 44v4M46 44v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-        </div>
-        <h3>Cozy Workspace</h3>
-      </div>
-      <div class="why-item reveal">
-        <div class="why-icon">
-          <svg viewBox="0 0 60 60"><path d="M30 46S12 35 12 22a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 13-18 24-18 24z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Friendly Atmosphere</h3>
+      <div class="marquee-group" aria-hidden="true">
+        <span class="why-pill">&#10003; Specialty Coffee</span>
+        <span class="why-pill">&#10003; Fresh Bakery</span>
+        <span class="why-pill">&#10003; Cozy Workspace</span>
+        <span class="why-pill">&#10003; Friendly Atmosphere</span>
       </div>
     </div>
   </div>
@@ -181,15 +175,13 @@
       <span class="eyebrow">A Peek Inside</span>
       <h2>Gallery</h2>
     </div>
-    <div class="gallery-grid">
-      <div class="gallery-item grad-1 tall reveal"><span>Chocolate Freak Shake</span></div>
-      <div class="gallery-item grad-2 reveal"><span>Pesto Mozzarella Bagel</span></div>
-      <div class="gallery-item grad-5 reveal"><span>Fresh Brew</span></div>
-      <div class="gallery-item grad-3 reveal"><span>Grilled Sandwich &amp; Fries</span></div>
-      <div class="gallery-item grad-4 tall reveal"><span>Classic Cheesecake</span></div>
-      <div class="gallery-item grad-6 reveal"><span>Café Corner</span></div>
-      <div class="gallery-item grad-2 reveal"><span>Bakery Basket</span></div>
-      <div class="gallery-item grad-5 tall reveal"><span>Cold Brew</span></div>
+    <div class="masonry">
+      <div class="masonry-item photo-shake tall reveal"><span>Chocolate Freak Shake</span></div>
+      <div class="masonry-item photo-bagel reveal"><span>Pesto Mozzarella Bagel</span></div>
+      <div class="masonry-item photo-latte reveal"><span>Handcrafted Latte</span></div>
+      <div class="masonry-item photo-sandwich tall reveal"><span>Grilled Sandwich &amp; Fries</span></div>
+      <div class="masonry-item photo-cheesecake reveal"><span>Classic Cheesecake</span></div>
+      <div class="masonry-item photo-shake-2 reveal"><span>Fresh off the Bar</span></div>
     </div>
   </div>
 </section>
@@ -203,16 +195,19 @@
     </div>
     <div class="review-grid">
       <blockquote class="review-card reveal">
+        <span class="quote-mark">&ldquo;</span>
         <div class="stars">★★★★★</div>
-        <p>&ldquo;Amazing ambience, tasty food and friendly staff.&rdquo;</p>
+        <p>Amazing ambience, tasty food and friendly staff.</p>
+      </blockquote>
+      <blockquote class="review-card review-card-raised reveal">
+        <span class="quote-mark">&ldquo;</span>
+        <div class="stars">★★★★★</div>
+        <p>Perfect place to work and hang out.</p>
       </blockquote>
       <blockquote class="review-card reveal">
+        <span class="quote-mark">&ldquo;</span>
         <div class="stars">★★★★★</div>
-        <p>&ldquo;Perfect place to work and hang out.&rdquo;</p>
-      </blockquote>
-      <blockquote class="review-card reveal">
-        <div class="stars">★★★★★</div>
-        <p>&ldquo;The coffee, sandwiches and desserts are excellent.&rdquo;</p>
+        <p>The coffee, sandwiches and desserts are excellent.</p>
       </blockquote>
     </div>
   </div>
@@ -220,51 +215,62 @@
 
 <!-- ===== Section 8: Visit Us ===== -->
 <section class="visit" id="visit">
-  <div class="container visit-inner reveal">
-    <div class="visit-info">
+  <div class="container visit-inner">
+    <div class="visit-info reveal">
       <span class="eyebrow">Find Us</span>
       <h2>Visit Us</h2>
       <div class="visit-detail">
-        <h4>Address</h4>
-        <p>Falgun Society, Commerce Six Road<br>Navrangpura, Ahmedabad</p>
+        <div class="visit-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.4-7-11.5A7 7 0 0 1 19 9.5C19 14.6 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <div><h4>Address</h4><p>Falgun Society, Commerce Six Road<br>Navrangpura, Ahmedabad</p></div>
       </div>
       <div class="visit-detail">
-        <h4>Hours</h4>
-        <p>Open Daily<br>8:00 AM &ndash; 12:00 AM</p>
+        <div class="visit-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div><h4>Hours</h4><p>Open Daily<br>8:00 AM &ndash; 12:00 AM</p></div>
       </div>
       <div class="visit-detail">
-        <h4>Phone</h4>
-        <p><a href="tel:+919316813152">093168 13152</a></p>
+        <div class="visit-icon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.7 21 3 13.3 3 4c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <div><h4>Phone</h4><p><a href="tel:+919316813152">093168 13152</a></p></div>
       </div>
       <div class="hero-buttons">
         <a href="https://maps.google.com/?q=Falgun+Society+Commerce+Six+Road+Navrangpura+Ahmedabad" target="_blank" rel="noopener" class="btn btn-primary">Get Directions</a>
         <a href="tel:+919316813152" class="btn btn-outline">Order Online</a>
       </div>
     </div>
-    <div class="visit-map" aria-hidden="true">
-      <svg viewBox="0 0 200 200">
-        <path d="M100 24c-30 0-52 22-52 50 0 38 52 100 52 100s52-62 52-100c0-28-22-50-52-50z" fill="none" stroke="#6F4E37" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="100" cy="74" r="18" fill="none" stroke="#6F4E37" stroke-width="3"/>
-      </svg>
+    <div class="visit-map reveal" aria-hidden="true">
+      <div class="map-card">
+        <div class="map-status" id="mapStatus"><span class="dot"></span><span id="mapStatusText">Checking hours&hellip;</span></div>
+        <svg viewBox="0 0 200 200" class="map-pin">
+          <path d="M100 24c-30 0-52 22-52 50 0 38 52 100 52 100s52-62 52-100c0-28-22-50-52-50z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="100" cy="74" r="18" fill="none" stroke="currentColor" stroke-width="3"/>
+        </svg>
+        <p class="map-caption">Navrangpura, Ahmedabad</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ===== Footer ===== -->
 <footer class="site-footer">
-  <div class="container footer-inner">
+  <div class="container footer-grid">
     <div class="footer-brand">
       <span class="logo">Mleko</span>
-      <p>Specialty Coffee House &amp; Bakery</p>
-    </div>
-    <div class="footer-social">
+      <p>Specialty Coffee House &amp; Bakery, crafted with care in Ahmedabad.</p>
       <a href="#" aria-label="Instagram" class="social-icon">
         <svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
       </a>
     </div>
-    <div class="footer-contact">
-      <p><a href="tel:+919316813152">093168 13152</a></p>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <a href="#about">About</a>
+      <a href="#signature">Menu</a>
+      <a href="#coffee">Coffee</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+    <div class="footer-col">
+      <h5>Visit</h5>
       <p>Falgun Society, Commerce Six Road, Navrangpura, Ahmedabad</p>
+      <p><a href="tel:+919316813152">093168 13152</a></p>
+      <p>Open Daily, 8:00 AM &ndash; 12:00 AM</p>
     </div>
   </div>
   <div class="footer-bottom">
