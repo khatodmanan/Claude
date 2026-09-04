@@ -1,0 +1,1399 @@
+<title>Rutvik International Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/* ==========================================================================
+   Rutvik International Private Limited
+   Site styles — single stylesheet, no framework, no build step.
+
+   Design system
+   -------------
+   Accent   Resin green  #0E5A4C   (the only accent; no gradients anywhere)
+   Ground   Paper        #EFF1ED   (off-white with a slight green bias)
+   Type     Archivo      headings / UI
+            Newsreader   body copy
+            IBM Plex Mono  grades, specs, codes, labels
+
+   Committed to a single light palette by design — this is a commercial site,
+   not an app, and the restraint is the point.
+   ========================================================================== */
+
+/* --------------------------------------------------------------- tokens -- */
+:root{
+  --paper:      #EFF1ED;
+  --paper-2:    #E6E9E4;
+  --card:       #F8F9F6;
+  --ink:        #131816;
+  --ink-2:      #44504B;
+  --ink-3:      #78837E;
+  --rule:       #CCD3CE;
+  --rule-2:     #AEB9B3;
+  --accent:     #0E5A4C;
+  --accent-dk:  #0A4239;
+  --accent-soft:#DCE8E2;
+  --on-accent:  #F2F6F3;
+
+  --gut: 26px;
+  --max: 1140px;
+
+  --f-display: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* ----------------------------------------------------------------- base -- */
+*,*::before,*::after{ box-sizing:border-box }
+
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto }
+  *{ animation:none !important; transition:none !important }
+}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:17.5px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+img{ max-width:100%; display:block }
+::selection{ background:var(--accent-soft); color:var(--ink) }
+
+a{ color:var(--accent); text-underline-offset:3px; text-decoration-thickness:1px }
+a:focus-visible,button:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+h1,h2,h3,h4{
+  font-family:var(--f-display);
+  font-weight:600;
+  letter-spacing:-.022em;
+  line-height:1.14;
+  margin:0;
+  text-wrap:balance;
+}
+
+.wrap{ max-width:var(--max); margin:0 auto; padding:0 var(--gut) }
+.skip{
+  position:absolute; left:-9999px; top:0; z-index:100;
+  background:var(--accent); color:var(--on-accent);
+  padding:10px 16px; font-family:var(--f-mono); font-size:12px;
+}
+.skip:focus{ left:0 }
+
+/* Fill-in marker. Every value awaiting real content carries class="ph".
+   Search the project for  class="ph"  to find them all, then delete the
+   class along with this rule once the site is populated. */
+.ph{
+  color:var(--ink-3);
+  border-bottom:1px dotted var(--rule-2);
+  font-style:normal;
+}
+
+/* -------------------------------------------------------------- utility -- */
+.mono{
+  font-family:var(--f-mono);
+  font-size:11.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.eyebrow{ font-family:var(--f-mono); font-size:11.5px; letter-spacing:.11em;
+          text-transform:uppercase; color:var(--accent); margin:0 0 22px }
+.muted{ color:var(--ink-2) }
+.small{ font-size:15.5px }
+.nums{ font-variant-numeric:tabular-nums }
+
+/* ---------------------------------------------------------------- lines -- */
+.band{ padding:86px 0; border-top:1px solid var(--rule) }
+.band--first{ border-top:0 }
+.band--tight{ padding:60px 0 }
+.band--sunk{ background:var(--paper-2) }
+
+.sec-head{ max-width:62ch; margin-bottom:42px }
+.sec-head h2{ font-size:clamp(27px,3.6vw,38px) }
+.sec-head p{ margin:18px 0 0; color:var(--ink-2); font-size:18px; max-width:58ch }
+
+/* ----------------------------------------------------------- page head -- */
+.page-title{
+  font-size:clamp(30px,4.6vw,46px); font-weight:700;
+  letter-spacing:-.03em; max-width:19ch;
+}
+.page-lede{ margin:24px 0 0; max-width:58ch; font-size:19px; color:var(--ink-2) }
+.note-line{ margin-top:30px; max-width:60ch }
+
+/* -------------------------------------------------------------- buttons -- */
+.btn{
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--f-display); font-size:14.5px; font-weight:600;
+  letter-spacing:-.005em; line-height:1;
+  padding:14px 22px; border-radius:2px; border:1px solid transparent;
+  text-decoration:none; cursor:pointer;
+  transition:background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+.btn-solid{ background:var(--accent); color:var(--on-accent) }
+.btn-solid:hover{ background:var(--accent-dk) }
+.btn-line{ border-color:var(--rule-2); color:var(--ink) }
+.btn-line:hover{ border-color:var(--ink); background:transparent }
+.btn-ghost{ color:var(--accent); padding-left:0; padding-right:0 }
+.btn-ghost:hover{ color:var(--accent-dk) }
+.btn .arw{ font-family:var(--f-mono); font-size:13px }
+
+/* --------------------------------------------------------------- header -- */
+.site-head{
+  position:sticky; top:0; z-index:40;
+  background:var(--paper);
+  border-bottom:1px solid var(--rule);
+}
+.head-in{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:24px; min-height:66px;
+}
+.brand{ display:flex; align-items:baseline; gap:9px; text-decoration:none; color:var(--ink) }
+.brand .bm{
+  font-family:var(--f-display); font-weight:700; font-size:19px;
+  letter-spacing:-.035em;
+}
+.brand .bs{
+  font-family:var(--f-mono); font-size:9.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3);
+  padding-left:9px; border-left:1px solid var(--rule-2);
+}
+.nav{ display:flex; gap:28px; margin-left:auto }
+.nav a{
+  font-family:var(--f-display); font-size:14.5px; font-weight:500;
+  color:var(--ink-2); text-decoration:none; padding:4px 0;
+  border-bottom:1px solid transparent;
+}
+.nav a:hover{ color:var(--ink) }
+.nav a[aria-current="page"]{ color:var(--ink); border-bottom-color:var(--accent) }
+.head-actions{ display:flex; align-items:center; gap:14px }
+.head-actions .btn{ padding:11px 18px; font-size:13.5px }
+
+.burger{
+  display:none; width:38px; height:38px; padding:0;
+  background:transparent; border:1px solid var(--rule-2); border-radius:2px;
+  cursor:pointer; position:relative;
+}
+.burger span{
+  position:absolute; left:10px; right:10px; height:1.5px; background:var(--ink);
+  transition:transform .18s ease, opacity .18s ease;
+}
+.burger span:nth-child(1){ top:13px }
+.burger span:nth-child(2){ top:18.5px }
+.burger span:nth-child(3){ top:24px }
+.burger[aria-expanded="true"] span:nth-child(1){ transform:translateY(5.5px) rotate(45deg) }
+.burger[aria-expanded="true"] span:nth-child(2){ opacity:0 }
+.burger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-5.5px) rotate(-45deg) }
+
+/* ----------------------------------------------------------------- hero -- */
+.hero{ padding:96px 0 84px }
+.hero h1{
+  font-size:clamp(34px,6vw,62px);
+  font-weight:700; letter-spacing:-.032em; line-height:1.04;
+  max-width:15ch;
+}
+.hero .lede{
+  margin:28px 0 0; max-width:56ch; font-size:20px; color:var(--ink-2);
+}
+.hero-cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top:38px }
+
+/* credentials rule */
+.facts{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+  background:var(--rule); border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.fact{ background:var(--paper); padding:26px 22px }
+.fact:first-child{ padding-left:0 }
+.fact .v{
+  font-family:var(--f-display); font-weight:600; font-size:clamp(24px,3vw,31px);
+  letter-spacing:-.03em; display:block; line-height:1.1;
+}
+.fact .k{
+  font-family:var(--f-mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3); display:block; margin-top:9px;
+}
+
+/* --------------------------------------------------------------- ranges -- */
+.ranges{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--rule) }
+.range{
+  background:var(--paper); padding:34px 34px 30px;
+  display:flex; flex-direction:column; gap:16px;
+}
+.range h3{ font-size:23px }
+.range > p{ margin:0; color:var(--ink-2); font-size:16.5px; max-width:44ch; flex:1 }
+.range .grades{
+  list-style:none; margin:0; padding:16px 0 0; border-top:1px solid var(--rule);
+  display:flex; flex-wrap:wrap; gap:7px;
+}
+.range .grades li{
+  font-family:var(--f-mono); font-size:11.5px; letter-spacing:.02em;
+  color:var(--ink-2); background:var(--paper-2);
+  padding:5px 9px; border-radius:2px;
+}
+.range .more{ font-family:var(--f-display); font-size:14px; font-weight:600;
+              text-decoration:none }
+.range .more:hover{ text-decoration:underline }
+
+/* --------------------------------------------------------- applications -- */
+.apps{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(214px,1fr));
+  gap:1px; background:var(--rule);
+  border-top:1px solid var(--rule); border-left:1px solid var(--rule);
+}
+.apps a{
+  background:var(--paper); padding:20px 18px 22px;
+  text-decoration:none; color:var(--ink);
+  display:flex; flex-direction:column; gap:6px; min-height:104px;
+  transition:background-color .16s ease;
+}
+.apps a:hover{ background:var(--card) }
+.apps .n{ font-family:var(--f-mono); font-size:10.5px; color:var(--ink-3);
+          font-variant-numeric:tabular-nums }
+.apps .t{ font-family:var(--f-display); font-weight:600; font-size:16px;
+          letter-spacing:-.012em; line-height:1.25 }
+
+/* --------------------------------------------------------------- steps -- */
+.steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:34px }
+.step{ border-top:2px solid var(--accent); padding-top:16px }
+.step .n{ font-family:var(--f-mono); font-size:11px; color:var(--accent);
+          letter-spacing:.08em; display:block; margin-bottom:9px }
+.step h3{ font-size:17px; margin-bottom:7px }
+.step p{ margin:0; font-size:15.5px; color:var(--ink-2) }
+
+/* ---------------------------------------------------------------- prose -- */
+.prose{ max-width:64ch }
+.prose > * + *{ margin-top:20px }
+.prose p{ margin:0; color:var(--ink-2) }
+.prose h3{ font-size:21px; margin-top:38px }
+.prose ul{ margin:0; padding-left:0; list-style:none }
+.prose ul li{
+  position:relative; padding-left:19px; color:var(--ink-2); margin-top:7px;
+}
+.prose ul li::before{
+  content:""; position:absolute; left:0; top:.66em;
+  width:8px; height:1px; background:var(--rule-2);
+}
+.prose strong{ color:var(--ink); font-weight:600 }
+
+/* --------------------------------------------------------------- tables -- */
+.scroller{
+  overflow-x:auto; border:1px solid var(--rule); border-radius:2px;
+  background:var(--card);
+}
+table{ border-collapse:collapse; width:100%; min-width:700px; font-size:14.5px }
+caption{
+  caption-side:top; text-align:left; padding:14px 18px;
+  border-bottom:1px solid var(--rule);
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+th,td{ padding:11px 18px; text-align:left; border-bottom:1px solid var(--rule);
+       vertical-align:top }
+thead th{
+  font-family:var(--f-display); font-size:11.5px; font-weight:600;
+  letter-spacing:.05em; text-transform:uppercase; color:var(--ink-2);
+  background:var(--paper-2); border-bottom:1px solid var(--rule-2);
+  white-space:nowrap;
+}
+tbody tr:last-child td{ border-bottom:0 }
+td.g{ font-family:var(--f-mono); font-size:13px; color:var(--ink); white-space:nowrap }
+td.n{ font-family:var(--f-mono); font-size:13px; color:var(--ink-2);
+      font-variant-numeric:tabular-nums; white-space:nowrap }
+td.u{ color:var(--ink-2) }
+
+/* ------------------------------------------------------------ spec list -- */
+.spec{ border-top:1px solid var(--rule) }
+.spec .row{
+  display:grid; grid-template-columns:190px minmax(0,1fr); gap:24px;
+  padding:16px 0; border-bottom:1px solid var(--rule);
+}
+.spec .t{
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink-3); padding-top:4px;
+}
+.spec .v{ margin:0; color:var(--ink-2); font-size:16.5px }
+.spec .v b{ color:var(--ink); font-weight:600 }
+
+/* ------------------------------------------------------- app detail rows -- */
+.appset{ border-top:1px solid var(--rule) }
+.approw{
+  display:grid; grid-template-columns:46px minmax(0,1.25fr) minmax(0,1fr);
+  gap:30px; padding:28px 0; border-bottom:1px solid var(--rule);
+  scroll-margin-top:90px;
+}
+.approw .n{ font-family:var(--f-mono); font-size:11.5px; color:var(--accent);
+            padding-top:5px; font-variant-numeric:tabular-nums }
+.approw h3{ font-size:20px; margin-bottom:8px }
+.approw p{ margin:0; color:var(--ink-2); font-size:16.5px; max-width:50ch }
+.approw .rec{ padding-top:4px }
+.approw .rec .k{
+  font-family:var(--f-mono); font-size:10px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3); display:block; margin-bottom:10px;
+}
+.chips{ display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0 }
+.chips li{
+  font-family:var(--f-mono); font-size:11.5px; color:var(--ink-2);
+  background:var(--paper-2); padding:5px 9px; border-radius:2px;
+}
+
+/* ----------------------------------------------------------------- form -- */
+.form{ display:grid; gap:18px }
+.field{ display:grid; gap:7px }
+.field label{
+  font-family:var(--f-mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+.field label .req{ color:var(--accent) }
+.field input,.field select,.field textarea{
+  font-family:var(--f-body); font-size:16.5px; color:var(--ink);
+  background:var(--card); border:1px solid var(--rule-2); border-radius:2px;
+  padding:11px 13px; width:100%;
+}
+.field textarea{ min-height:104px; resize:vertical }
+.field select{ appearance:none; background-image:none; cursor:pointer }
+.field input::placeholder,.field textarea::placeholder{ color:var(--ink-3) }
+.field.bad input,.field.bad select,.field.bad textarea{ border-color:#8E4028 }
+.field .err{
+  font-family:var(--f-display); font-size:12.5px; color:#8E4028; display:none;
+}
+.field.bad .err{ display:block }
+.pair{ display:grid; grid-template-columns:1fr 1fr; gap:18px }
+.form-foot{ display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+            padding-top:6px }
+.form-note{ font-size:14.5px; color:var(--ink-3); margin:0; max-width:40ch }
+
+/* ------------------------------------------------------------- contacts -- */
+.people{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+         gap:1px; background:var(--rule); border-top:1px solid var(--rule) }
+.person{ background:var(--paper); padding:22px 20px 24px }
+.person .r{ font-family:var(--f-mono); font-size:10.5px; letter-spacing:.1em;
+            text-transform:uppercase; color:var(--ink-3); display:block }
+.person h3{ font-size:18px; margin:9px 0 10px }
+.person a{ display:block; font-size:15.5px; text-decoration:none }
+.person a:hover{ text-decoration:underline }
+
+/* ------------------------------------------------------------- cta band -- */
+.cta{ background:var(--accent); color:var(--on-accent); padding:70px 0 }
+.cta h2{ font-size:clamp(26px,3.4vw,36px); max-width:19ch }
+.cta p{ margin:18px 0 0; max-width:52ch; font-size:18px; opacity:.9 }
+.cta .btn-invert{ background:var(--on-accent); color:var(--accent-dk); margin-top:32px }
+.cta .btn-invert:hover{ background:#fff }
+
+/* --------------------------------------------------------------- footer -- */
+.site-foot{ border-top:1px solid var(--rule); padding:56px 0 40px; background:var(--paper) }
+.foot-top{
+  display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;
+  padding-bottom:36px; border-bottom:1px solid var(--rule);
+}
+.foot-top h4{
+  font-family:var(--f-mono); font-size:10.5px; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--ink-3); font-weight:400; margin:0 0 14px;
+}
+.foot-top p{ margin:0 0 10px; font-size:15.5px; color:var(--ink-2); max-width:38ch }
+.foot-links{ list-style:none; margin:0; padding:0; display:grid; gap:8px }
+.foot-links a{ font-size:15.5px; text-decoration:none; color:var(--ink-2) }
+.foot-links a:hover{ color:var(--accent) }
+.foot-brand .bm{ font-family:var(--f-display); font-weight:700; font-size:18px;
+                 letter-spacing:-.035em; display:block; color:var(--ink) }
+
+.regs{ display:flex; flex-wrap:wrap; gap:8px 26px; padding:26px 0 22px;
+       border-bottom:1px solid var(--rule) }
+.regs span{ font-family:var(--f-mono); font-size:11px; letter-spacing:.05em;
+            color:var(--ink-3) }
+.regs b{ color:var(--ink-2); font-weight:400 }
+
+.foot-base{ display:flex; justify-content:space-between; gap:20px;
+            flex-wrap:wrap; padding-top:22px }
+.foot-base p{ margin:0; font-family:var(--f-mono); font-size:10.5px;
+              letter-spacing:.06em; color:var(--ink-3); text-transform:uppercase }
+
+/* --------------------------------------------------------------- floats -- */
+.wa{
+  position:fixed; right:18px; bottom:18px; z-index:45;
+  display:inline-flex; align-items:center; gap:9px;
+  background:var(--accent); color:var(--on-accent);
+  font-family:var(--f-display); font-size:13.5px; font-weight:600;
+  padding:12px 17px; border-radius:2px; text-decoration:none;
+  box-shadow:0 4px 16px rgba(19,24,22,.16);
+}
+.wa:hover{ background:var(--accent-dk) }
+
+/* ------------------------------------------------------------ responsive -- */
+@media (max-width:1000px){
+  .steps{ grid-template-columns:repeat(2,1fr); gap:30px }
+  .facts{ grid-template-columns:repeat(2,1fr) }
+  .foot-top{ grid-template-columns:1fr 1fr; gap:32px }
+  .approw{ grid-template-columns:34px minmax(0,1fr); gap:20px }
+  .approw .rec{ grid-column:2; padding-top:14px }
+}
+
+@media (max-width:820px){
+  .nav{
+    display:none; position:absolute; left:0; right:0; top:100%;
+    background:var(--paper); border-bottom:1px solid var(--rule);
+    flex-direction:column; gap:0; padding:8px var(--gut) 18px;
+  }
+  .nav.open{ display:flex }
+  .nav a{ padding:12px 0; border-bottom:1px solid var(--rule); font-size:16px }
+  .nav a[aria-current="page"]{ border-bottom-color:var(--rule); color:var(--accent) }
+  .burger{ display:block }
+  .head-actions .btn-solid{ display:none }
+  .site-head{ position:relative }
+  .ranges{ grid-template-columns:1fr }
+  .hero h1{ max-width:none }
+  .band{ padding:62px 0 }
+  .hero{ padding:64px 0 56px }
+  .spec .row{ grid-template-columns:1fr; gap:5px }
+  .pair{ grid-template-columns:1fr }
+  .range{ padding:28px 24px }
+}
+
+@media (max-width:560px){
+  :root{ --gut:20px }
+  body{ font-size:17px }
+  .facts{ grid-template-columns:1fr }
+  .fact{ padding:20px 0 }
+  .steps{ grid-template-columns:1fr; gap:26px }
+  .foot-top{ grid-template-columns:1fr }
+  .wa{ right:14px; bottom:14px }
+}
+
+/* -------------------------------------------------------- contact page -- */
+.contact-grid{
+  display:grid; grid-template-columns:1.35fr 1fr; gap:64px; align-items:start;
+}
+.contact-aside h3{ font-size:18px; margin-bottom:12px }
+.contact-aside .blk{ padding:22px 0; border-bottom:1px solid var(--rule) }
+.contact-aside .blk:first-child{ padding-top:0 }
+.contact-aside .blk:last-child{ border-bottom:0 }
+.contact-aside p{ margin:0; color:var(--ink-2); font-size:16px }
+.contact-aside a{ text-decoration:none }
+.contact-aside a:hover{ text-decoration:underline }
+.sent{
+  background:var(--accent-soft); border-left:2px solid var(--accent);
+  border-radius:0 2px 2px 0; padding:14px 16px; margin:0; font-size:16px;
+}
+@media (max-width:900px){
+  .contact-grid{ grid-template-columns:1fr; gap:44px }
+}
+
+
+/* preview shell — not part of the deployed site */
+.pageview[hidden]{ display:none !important }
+.pv-flag{
+  background:var(--ink); color:var(--paper);
+  font-family:var(--f-mono); font-size:10.5px; letter-spacing:.1em;
+  text-transform:uppercase; text-align:center; padding:7px 16px;
+}
+
+</style>
+
+<p class="pv-flag">Preview build &mdash; five pages in one file. Values shown dotted are awaiting real content.</p>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#home">
+      <span class="bm">Rutvik</span><span class="bs">International</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#products">Products</a>
+      <a href="#applications">Applications</a>
+      <a href="#company">Company</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-solid" href="#contact">Request a quotation</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="pageview" id="v-home" data-view="home">
+
+
+  <!-- ========================================================== hero -- -->
+  <section class="band band--first hero">
+    <div class="wrap">
+      <p class="eyebrow">Polyethylene resins &middot; PET &amp; BOPP films</p>
+      <h1>Polyethylene and film supply, without the surprises.</h1>
+      <p class="lede">We source metallocene, LLDPE, LDPE and specialty polyethylene grades, together with PET and BOPP films, for flexible packaging and film extrusion companies.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#products">View grade range <span class="arw">&rarr;</span></a>
+        <a class="btn btn-line" href="#contact">Request a quotation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================== credentials -- -->
+  <!-- FILL: replace each .ph value with the real figure. See CONTENT.md. -->
+  <section class="wrap">
+    <div class="facts">
+      <div class="fact">
+        <span class="v nums"><span class="ph">20XX</span></span>
+        <span class="k">Established</span>
+      </div>
+      <div class="fact">
+        <span class="v nums"><span class="ph">00,000</span> MT</span>
+        <span class="k">Handled annually</span>
+      </div>
+      <div class="fact">
+        <span class="v nums"><span class="ph">0</span></span>
+        <span class="k">Sourcing origins</span>
+      </div>
+      <div class="fact">
+        <span class="v nums"><span class="ph">000</span>+</span>
+        <span class="k">Customers served</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== ranges -- -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Product range</p>
+        <h2>Two ranges, one supply chain.</h2>
+        <p>Polymer raw material and finished film, sourced through the same network and shipped on the same terms.</p>
+      </div>
+
+      <div class="ranges">
+        <div class="range">
+          <h3>Polymer resins</h3>
+          <p>Metallocene and conventional polyethylene for film extrusion, plus specialty copolymers and elastomers for sealant and modification work.</p>
+          <ul class="grades">
+            <li>mPE</li><li>LLDPE C4</li><li>LLDPE C6</li><li>LLDPE C8</li>
+            <li>LDPE</li><li>HDPE film</li><li>EVA</li><li>POE</li>
+          </ul>
+          <a class="more" href="#products/polymers">Grade table &rarr;</a>
+        </div>
+
+        <div class="range">
+          <h3>PET &amp; BOPP films</h3>
+          <p>Plain, treated, matte and metallised film for printing, lamination, pouching and overwrap across food, FMCG and industrial packaging.</p>
+          <ul class="grades">
+            <li>PET plain</li><li>PET metallised</li><li>PET treated</li>
+            <li>BOPP plain</li><li>BOPP matte</li><li>BOPP metallised</li><li>BOPP thermal</li>
+          </ul>
+          <a class="more" href="#products/films">Film table &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== applications -- -->
+  <section class="band band--sunk">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Applications</p>
+        <h2>Grades matched to the job they have to do.</h2>
+        <p>Tell us the structure, the line and the gauge you are running. We will come back with the grades that suit it, not a catalogue.</p>
+      </div>
+
+      <div class="apps">
+        <a href="#applications/a01"><span class="n">01</span><span class="t">Stretch film &amp; pallet wrapping</span></a>
+        <a href="#applications/a02"><span class="n">02</span><span class="t">Lamination &amp; multilayer structures</span></a>
+        <a href="#applications/a03"><span class="n">03</span><span class="t">Collation shrink film</span></a>
+        <a href="#applications/a04"><span class="n">04</span><span class="t">Heavy-duty industrial sacks</span></a>
+        <a href="#applications/a05"><span class="n">05</span><span class="t">Agricultural &amp; greenhouse film</span></a>
+        <a href="#applications/a06"><span class="n">06</span><span class="t">Hygiene &amp; healthcare packaging</span></a>
+        <a href="#applications/a07"><span class="n">07</span><span class="t">E-commerce &amp; courier bags</span></a>
+        <a href="#applications/a08"><span class="n">08</span><span class="t">Liners &amp; garbage bags</span></a>
+        <a href="#applications/a09"><span class="n">09</span><span class="t">Food &amp; FMCG packaging films</span></a>
+        <a href="#applications/a10"><span class="n">10</span><span class="t">Labels, overwrap &amp; protective packaging</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================== how we work -- -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How we work</p>
+        <h2>From enquiry to documentation.</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="n">Step 01</span>
+          <h3>Enquiry</h3>
+          <p>Grade or application, quantity in MT, destination and required month.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 02</span>
+          <h3>Grade selection</h3>
+          <p>We propose grades against your structure, with datasheet and COA where required.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 03</span>
+          <h3>Commercial terms</h3>
+          <p>Price, Incoterm, packing, payment terms and shipment window confirmed in writing.</p>
+        </div>
+        <div class="step">
+          <span class="n">Step 04</span>
+          <h3>Shipment</h3>
+          <p>Despatch, documentation and clearance support through to delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== why -- -->
+  <section class="band band--sunk">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why Rutvik</p>
+        <h2>Three things a converter actually needs from a supplier.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="n">01</span>
+          <h3>The grade, not a substitute</h3>
+          <p>A broad sourcing network across multiple origins means we quote what you asked for rather than the nearest thing in stock.</p>
+        </div>
+        <div class="step">
+          <span class="n">02</span>
+          <h3>Lot-to-lot consistency</h3>
+          <p>Repeat supply from the same origin, so your line settings hold from one container to the next.</p>
+        </div>
+        <div class="step">
+          <span class="n">03</span>
+          <h3>Terms that fit the order</h3>
+          <p>CIF, CFR, FOB or DDP, in bags or jumbos, sized to your consumption rather than our convenience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== cta -- -->
+  <section class="cta">
+    <div class="wrap">
+      <h2>Send us the grade and the tonnage.</h2>
+      <p>Quotations normally go back the same working day. Polymer prices move weekly, so we quote live rather than publish rates.</p>
+      <a class="btn btn-invert" href="#contact">Request a quotation <span class="arw">&rarr;</span></a>
+    </div>
+  </section>
+
+
+</div>
+<div class="pageview" id="v-products" data-view="products" hidden>
+
+
+  <section class="band band--first band--tight">
+    <div class="wrap">
+      <p class="eyebrow">Product range</p>
+      <h1 class="page-title">The grades we move, with the numbers that matter.</h1>
+      <p class="page-lede">Typical values are shown for grade selection. Certified values for any specific lot are confirmed on the producer datasheet and certificate of analysis at the time of offer.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================= polymers -- -->
+  <!--
+    FILL — IMPORTANT
+    The rows below are the correct STRUCTURE with typical industry values.
+    Replace every row with grades Rutvik actually supplies, and verify each
+    density / MFI figure against the producer datasheet before going live.
+    A grade listed and then unavailable costs more than a shorter table.
+  -->
+  <section class="band" id="polymers">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Polymer resins</h2>
+        <p>Film-grade polyethylene and specialty copolymers, supplied in 25&nbsp;kg bags or jumbo bags.</p>
+      </div>
+
+      <div class="scroller">
+        <table>
+          <caption>Polyethylene &amp; specialty grades</caption>
+          <thead>
+            <tr>
+              <th scope="col">Grade family</th>
+              <th scope="col">Type</th>
+              <th scope="col">Density g/cm&sup3;</th>
+              <th scope="col">MFI g/10&nbsp;min</th>
+              <th scope="col">Comonomer</th>
+              <th scope="col">Typical application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="g">mPE film</td><td>Metallocene LLDPE</td>
+              <td class="n">0.918</td><td class="n">1.0</td><td class="n">C6 / C8</td>
+              <td class="u">Collation shrink, high-clarity liners, downgauging</td>
+            </tr>
+            <tr>
+              <td class="g">LLDPE C4</td><td>Linear low density</td>
+              <td class="n">0.918&ndash;0.920</td><td class="n">1.0&ndash;2.0</td><td class="n">Butene</td>
+              <td class="u">General purpose film, lamination</td>
+            </tr>
+            <tr>
+              <td class="g">LLDPE C6</td><td>Linear low density</td>
+              <td class="n">0.918</td><td class="n">0.9&ndash;1.0</td><td class="n">Hexene</td>
+              <td class="u">Stretch film, heavy-duty sacks</td>
+            </tr>
+            <tr>
+              <td class="g">LLDPE C8</td><td>Linear low density</td>
+              <td class="n">0.918&ndash;0.920</td><td class="n">1.0</td><td class="n">Octene</td>
+              <td class="u">High-toughness film, sealant layers</td>
+            </tr>
+            <tr>
+              <td class="g">LDPE film</td><td>Low density</td>
+              <td class="n">0.922</td><td class="n">0.3&ndash;2.0</td><td class="n">&mdash;</td>
+              <td class="u">Shrink, lamination, extrusion coating</td>
+            </tr>
+            <tr>
+              <td class="g">HDPE film</td><td>High density</td>
+              <td class="n">0.950+</td><td class="n">0.05</td><td class="n">&mdash;</td>
+              <td class="u">Carry bags, thin-gauge liners</td>
+            </tr>
+            <tr>
+              <td class="g">EVA</td><td>Specialty copolymer</td>
+              <td class="n">0.930</td><td class="n">2.0</td><td class="n">VA 12&ndash;18%</td>
+              <td class="u">Sealant layers, greenhouse film</td>
+            </tr>
+            <tr>
+              <td class="g">POE</td><td>Polyolefin elastomer</td>
+              <td class="n">0.870</td><td class="n">1.0</td><td class="n">Octene</td>
+              <td class="u">Impact modification, soft sealants</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== films -- -->
+  <section class="band band--sunk" id="films">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>PET &amp; BOPP films</h2>
+        <p>Supplied on reels to specified width and core, for printing, lamination and pouching lines.</p>
+      </div>
+
+      <div class="scroller">
+        <table>
+          <caption>Film range</caption>
+          <thead>
+            <tr>
+              <th scope="col">Film</th>
+              <th scope="col">Gauges</th>
+              <th scope="col">Surface / treatment</th>
+              <th scope="col">Typical application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="g">PET</td>
+              <td class="n">12&micro; &middot; 23&micro; &middot; 36&micro;</td>
+              <td>Plain, corona treated, metallised</td>
+              <td class="u">Lamination, printing, retort and boil structures</td>
+            </tr>
+            <tr>
+              <td class="g">BOPP</td>
+              <td class="n">15&micro; &middot; 18&micro; &middot; 20&micro; &middot; 25&micro;</td>
+              <td>Plain, matte, metallised, thermal lamination</td>
+              <td class="u">Pouches, labels, overwrap, book lamination</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================== packing &amp; shipment -- -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Packing and shipment</h2>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <span class="t">Resin packing</span>
+          <p class="v"><b>25 kg PP-woven bags</b> on pallets, or <b>1.25 MT jumbo bags</b>. Palletised and shrink-hooded on request.</p>
+        </div>
+        <div class="row">
+          <span class="t">Film packing</span>
+          <p class="v">Reels to specified width and core diameter, individually wrapped, on pallets or in cradles.</p>
+        </div>
+        <div class="row">
+          <span class="t">Container loading</span>
+          <p class="v">Approximately <b>20&ndash;21 MT per 20&prime; FCL</b> for resin. Part-load and LCL considered on selected grades.</p>
+        </div>
+        <div class="row">
+          <span class="t">Incoterms</span>
+          <p class="v"><b>CIF &middot; CFR &middot; FOB &middot; DDP</b> &mdash; and ex-warehouse where stock is held locally.</p>
+        </div>
+        <div class="row">
+          <span class="t">Minimum order</span>
+          <!-- FILL: your actual MOQ. -->
+          <p class="v"><span class="ph">One full container / 00 MT</span> per grade, per shipment.</p>
+        </div>
+        <div class="row">
+          <span class="t">Lead time</span>
+          <!-- FILL: indicative lead times by origin. -->
+          <p class="v"><span class="ph">00&ndash;00 days</span> from confirmed order, subject to origin and shipping schedule.</p>
+        </div>
+        <div class="row">
+          <span class="t">Documentation</span>
+          <p class="v">Producer datasheet and certificate of analysis with every lot. Commercial invoice, packing list, bill of lading and certificate of origin as applicable.</p>
+        </div>
+      </div>
+
+      <p class="small muted note-line">
+        We do not publish prices. Polymer and film prices move with feedstock, freight and currency, so every enquiry is quoted live against the grade, tonnage and Incoterm you need.
+      </p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Cannot see the grade you run?</h2>
+      <p>The table covers what we move regularly. Send the specification or the datasheet you are working to and we will source against it.</p>
+      <a class="btn btn-invert" href="#contact">Send an enquiry <span class="arw">&rarr;</span></a>
+    </div>
+  </section>
+
+
+</div>
+<div class="pageview" id="v-applications" data-view="applications" hidden>
+
+
+  <section class="band band--first band--tight">
+    <div class="wrap">
+      <p class="eyebrow">Applications</p>
+      <h1 class="page-title">Ten places our material ends up.</h1>
+      <p class="page-lede">Grade families below are a starting point for selection. Final recommendation depends on your structure, line type, gauge and seal requirement &mdash; send us the specification and we will work to it.</p>
+    </div>
+  </section>
+
+  <section class="band band--tight">
+    <div class="wrap">
+      <div class="appset">
+
+        <article class="approw" id="a01">
+          <span class="n">01</span>
+          <div>
+            <h3>Stretch film &amp; pallet wrapping</h3>
+            <p>Cast and blown stretch for pallet containment. The commercial pressure here is downgauging without losing holding force, which is where hexene and metallocene grades earn their premium.</p>
+          </div>
+          <div class="rec">
+            <span class="k">Grade families</span>
+            <ul class="chips"><li>mPE</li><li>LLDPE C6</li><li>LLDPE C8</li></ul>
+          </div>
+        </article>
+
+        <article class="approw" id="a02">
+          <span class="n">02</span>
+          <div>
+            <h3>Lamination &amp; multilayer structures</h3>
+            <p>Sealant, core and tie layers for adhesive and extrusion lamination. Grade choice is driven by seal initiation temperature, hot tack, and bond to the printed web.</p>
+          </div>
+          <div class="rec">
+            <span class="k">Grade families</span>
+            <ul class="chips"><li>LLDPE C4</li><li>LLDPE C6</li><li>LDPE</li><li>EVA</li><li>PET film</li><li>BOPP film</li></ul>
+          </div>
+        </article>
+
+        <article class="approw" id="a03">
+          <span class="n">03</span>
+          <div>
+            <h3>Collation shrink film</h3>
+            <p>Bundling for beverage and FMCG collation. Needs controlled shrink in both directions and enough toughness to survive the tunnel and then the pallet.</p>
+          </div>
+          <div class="rec">
+            <span class="k">Grade families</span>
+            <ul class="chips"><li>mPE</li><li>LDPE</li><li>LLDPE C6</li></ul>
+          </div>
+        </article>
+
+        <article class="approw" id="a04">
+          <span class="n">04</span>
+          <div>
+            <h3>Heavy-duty industrial sacks</h3>
+            <p>Form-fill-seal and open-mouth sacks for resin, fertiliser, cement and masterbatch. Drop performance at reduced gauge is effectively the whole specification.</p>
+          </div>
+          <div class="rec">
+            <span class="k">Grade families</span>
+            <ul class="chips"><li>LLDPE C6</li><li>LLDPE C8</li><li>mPE</li></ul>
+          </div>
+        </article>
+
+        <article class="approw" id="a05">
+          <span class="n">05</span>
+          <div>
+            <h3>Agricultural &amp; greenhouse film</h3>
+            <p>Mulch, tunnel and greenhouse covers built for multi-season outdoor exposure, where UV stability and light transmission matter more than clarity.</p>
+          </div>
+          <div class="rec">
+            <span class="k">Grade families</span>
+            <ul class="chips"><li>LDPE</li><li>EVA 12&ndash;18% VA</li><li>LLDPE C4</li></ul>
+          </div>
+        </article>
+
+        <article class="approw" id="a06">
+          <span class="n">06</span>
+          <div>
+            <h3>Hygiene &amp; healthcare packaging</h3>
+            <p>Backsheet, outer wrap and medical overwrap. Softness, low odour and consistent web tension through high-speed converting lines.</p>
+          </div>
+          <div class="rec">
+            <span class="k">Grade families</span>
+            <ul class="chips"><li>mPE</li><li>LLDPE C6</li><li>POE</li><li>LDPE</li></ul>
+          </div>
+        </article>
+
+        <article class="approw" id="a07">
+          <span class="n">07</span>
+          <div>
+            <h3>E-commerce &amp; courier bags</h3>
+            <p>Courier bags and mailers where the brief is always the same: thinner film at the same puncture and tear resistance, at volume.</p>
+          </div>
+          <div class="rec">
+            <span class="k">Grade families</span>
+            <ul class="chips"><li>mPE</li><li>LLDPE C6</li><li>LDPE</li></ul>
+          </div>
+        </article>
+
+        <article class="approw" id="a08">
+          <span class="n">08</span>
+          <div>
+            <h3>Liners &amp; garbage bags</h3>
+            <p>Bin liners, drum liners and box liners across the gauge range, from thin-gauge HDPE through to heavy LLDPE constructions.</p>
+          </div>
+          <div class="rec">
+            <span class="k">Grade families</span>
+            <ul class="chips"><li>HDPE film</li><li>LLDPE C4</li><li>LDPE</li></ul>
+          </div>
+        </article>
+
+        <article class="approw" id="a09">
+          <span class="n">09</span>
+          <div>
+            <h3>Food &amp; FMCG packaging films</h3>
+            <p>Sealant webs and printed laminates for food and FMCG. Seal integrity and compliance with food contact requirements govern the selection.</p>
+          </div>
+          <div class="rec">
+            <span class="k">Grade families</span>
+            <ul class="chips"><li>mPE sealant</li><li>LLDPE C6</li><li>PET film</li><li>BOPP film</li></ul>
+          </div>
+        </article>
+
+        <article class="approw" id="a10">
+          <span class="n">10</span>
+          <div>
+            <h3>Labels, overwrap &amp; protective packaging</h3>
+            <p>Wrap-around and pressure-sensitive labels, carton and pack overwrap, and surface protection film for industrial and consumer goods.</p>
+          </div>
+          <div class="rec">
+            <span class="k">Grade families</span>
+            <ul class="chips"><li>BOPP matte</li><li>BOPP metallised</li><li>BOPP thermal</li><li>PET plain</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Working to a structure we have not listed?</h2>
+      <p>Send the layer construction, gauge and line type. We will come back with grade options and a quotation against them.</p>
+      <a class="btn btn-invert" href="#contact">Send an enquiry <span class="arw">&rarr;</span></a>
+    </div>
+  </section>
+
+
+</div>
+<div class="pageview" id="v-company" data-view="company" hidden>
+
+
+  <section class="band band--first band--tight">
+    <div class="wrap">
+      <p class="eyebrow">Company</p>
+      <h1 class="page-title">A sourcing desk for people who run film lines.</h1>
+      <p class="page-lede">Rutvik International Private Limited trades and distributes premium polyethylene and specialty polymer grades, PET films and BOPP films for the flexible packaging, industrial, agricultural, hygiene and consumer goods sectors.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="prose">
+        <h2>What we do</h2>
+        <p>We hold no plant and no lab. What we hold is a sourcing network and the market knowledge to use it &mdash; which grades are moving, from which origin, at what price, and when they will actually load.</p>
+        <p>That means our customers get the grade they specified rather than the nearest substitute in someone's warehouse, and get told early when an origin is tight, rather than on the day the shipment was due.</p>
+
+        <h3>Who we supply</h3>
+        <p>Flexible packaging manufacturers, film extrusion companies, converters, laminators, printing houses, FMCG packaging suppliers, industrial packaging producers and plastic processing companies.</p>
+
+        <h3>Sourcing network</h3>
+        <!-- FILL: name the regions you are comfortable stating publicly.
+             Do NOT display producer or principal logos or brand names unless
+             you hold written distributor authorisation — see CONTENT.md. -->
+        <p>We source across <span class="ph">Middle East, South East Asia, Far East and USA</span> origins, working with multiple suppliers per grade family so that supply is not exposed to any single plant turnaround or allocation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== terms of business -- -->
+  <section class="band band--sunk">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Terms of business</h2>
+        <p>Stated up front, so the first conversation is about grade and price rather than process.</p>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <span class="t">Incoterms</span>
+          <p class="v"><b>CIF &middot; CFR &middot; FOB &middot; DDP</b>, and ex-warehouse where stock is held locally.</p>
+        </div>
+        <div class="row">
+          <span class="t">Packing</span>
+          <p class="v">25 kg PP-woven bags or 1.25 MT jumbo bags for resin. Reels to specified width and core for film.</p>
+        </div>
+        <div class="row">
+          <span class="t">Minimum order</span>
+          <p class="v"><span class="ph">One full container / 00 MT</span> per grade, per shipment.</p>
+        </div>
+        <div class="row">
+          <span class="t">Payment terms</span>
+          <!-- FILL: state only the terms you genuinely offer. -->
+          <p class="v"><span class="ph">Advance, LC at sight, or credit terms subject to approval</span>.</p>
+        </div>
+        <div class="row">
+          <span class="t">Lead time</span>
+          <p class="v"><span class="ph">00&ndash;00 days</span> from confirmed order, subject to origin and shipping schedule.</p>
+        </div>
+        <div class="row">
+          <span class="t">Documentation</span>
+          <p class="v">Producer datasheet and certificate of analysis with every lot; commercial invoice, packing list, bill of lading and certificate of origin as applicable.</p>
+        </div>
+        <div class="row">
+          <span class="t">Quotations</span>
+          <p class="v">Quoted live against grade, tonnage and Incoterm. We do not publish prices &mdash; polymer prices move with feedstock, freight and currency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== registrations -- -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Registrations and credentials</h2>
+      </div>
+
+      <div class="spec">
+        <div class="row">
+          <span class="t">Registered name</span>
+          <p class="v"><b>Rutvik International Private Limited</b></p>
+        </div>
+        <div class="row">
+          <span class="t">CIN</span>
+          <p class="v"><span class="ph">U00000XX0000PTC000000</span></p>
+        </div>
+        <div class="row">
+          <span class="t">GSTIN</span>
+          <p class="v"><span class="ph">00XXXXX0000X0XX</span></p>
+        </div>
+        <div class="row">
+          <span class="t">IEC</span>
+          <p class="v"><span class="ph">0000000000</span></p>
+        </div>
+        <div class="row">
+          <span class="t">Registered office</span>
+          <p class="v"><span class="ph">Address line, city, state, PIN</span></p>
+        </div>
+        <div class="row">
+          <span class="t">Memberships</span>
+          <!-- FILL: only those actually held, with certificate numbers where relevant. -->
+          <p class="v"><span class="ph">Plexconcil / FIEO / chamber of commerce, as applicable</span></p>
+        </div>
+        <div class="row">
+          <span class="t">Bankers</span>
+          <!-- FILL: bank name and branch only. Never publish an account number. -->
+          <p class="v"><span class="ph">Bank name, branch</span> &mdash; references available on request.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Open an account with us.</h2>
+      <p>Send your requirement and company details and we will come back with a quotation and the account opening formalities in the same reply.</p>
+      <a class="btn btn-invert" href="#contact">Get in touch <span class="arw">&rarr;</span></a>
+    </div>
+  </section>
+
+
+</div>
+<div class="pageview" id="v-contact" data-view="contact" hidden>
+
+
+  <section class="band band--first band--tight">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 class="page-title">Send the grade and the tonnage.</h1>
+      <p class="page-lede">The six fields below are what we need to quote. Enquiries received on a working day are normally answered the same day.</p>
+    </div>
+  </section>
+
+  <section class="band band--tight">
+    <div class="wrap contact-grid">
+
+      <!--
+        FILL — form delivery. Pick one:
+        (a) Netlify Forms  — add  netlify  to the <form> tag, leave action empty.
+        (b) Formspree      — set  action="https://formspree.io/f/XXXXXXXX"  method="POST".
+        (c) Nothing        — leave action empty and set data-whatsapp below. The
+            form then hands a fully composed enquiry to WhatsApp on submit.
+        Also replace the data-whatsapp number with the real one.
+      -->
+      <form class="form" id="enquiry" action="" method="POST" data-whatsapp="910000000000" novalidate>
+
+        <div class="pair">
+          <div class="field">
+            <label for="grade">Grade or application <span class="req">*</span></label>
+            <input id="grade" name="grade" type="text" required placeholder="e.g. LLDPE C6 film grade, or stretch film">
+            <span class="err">Tell us the grade or what you are running.</span>
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity in MT <span class="req">*</span></label>
+            <input id="quantity" name="quantity" type="text" required placeholder="e.g. 42 MT">
+            <span class="err">A tonnage, even approximate, lets us quote.</span>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="field">
+            <label for="destination">Delivery port or city <span class="req">*</span></label>
+            <input id="destination" name="destination" type="text" required placeholder="e.g. Nhava Sheva, or Ahmedabad">
+            <span class="err">Where should the material land?</span>
+          </div>
+          <div class="field">
+            <label for="incoterm">Preferred Incoterm</label>
+            <select id="incoterm" name="incoterm">
+              <option value="Not decided">Not decided</option>
+              <option value="CIF">CIF</option>
+              <option value="CFR">CFR</option>
+              <option value="FOB">FOB</option>
+              <option value="DDP">DDP</option>
+              <option value="Ex-warehouse">Ex-warehouse</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="field">
+            <label for="timing">Required by</label>
+            <input id="timing" name="timing" type="text" placeholder="e.g. shipment in November">
+          </div>
+          <div class="field">
+            <label for="company">Company <span class="req">*</span></label>
+            <input id="company" name="company" type="text" required placeholder="Registered company name">
+            <span class="err">Please add your company name.</span>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="field">
+            <label for="name">Your name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" required autocomplete="name">
+            <span class="err">Please add your name.</span>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91">
+            <span class="err">Please add a number we can reach you on.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input id="email" name="email" type="email" required autocomplete="email">
+          <span class="err">Please check the email address.</span>
+        </div>
+
+        <div class="field">
+          <label for="notes">Anything else</label>
+          <textarea id="notes" name="notes" placeholder="Layer structure, gauge, line type, target price, or a datasheet reference."></textarea>
+        </div>
+
+        <div class="form-foot">
+          <button class="btn btn-solid" type="submit">Send enquiry <span class="arw">&rarr;</span></button>
+          <p class="form-note">We use your details only to quote and follow up on this enquiry.</p>
+        </div>
+
+        <p class="sent" id="sent" hidden>Your enquiry has been composed in WhatsApp &mdash; press send there and we will pick it up.</p>
+      </form>
+
+      <aside class="contact-aside">
+        <div class="blk">
+          <h3>Sales enquiries</h3>
+          <!-- FILL: named people, direct numbers, domain email addresses. -->
+          <p><span class="ph">Name, designation</span><br>
+             <a href="tel:+910000000000"><span class="ph">+91 00000 00000</span></a><br>
+             <a href="mailto:sales@rutvikinternational.com">sales@rutvikinternational.com</a></p>
+        </div>
+        <div class="blk">
+          <h3>Accounts &amp; documentation</h3>
+          <p><span class="ph">Name, designation</span><br>
+             <a href="tel:+910000000000"><span class="ph">+91 00000 00000</span></a><br>
+             <a href="mailto:accounts@rutvikinternational.com">accounts@rutvikinternational.com</a></p>
+        </div>
+        <div class="blk">
+          <h3>Registered office</h3>
+          <p><span class="ph">Address line 1<br>Address line 2<br>City, State, PIN<br>India</span></p>
+        </div>
+        <div class="blk">
+          <h3>Working hours</h3>
+          <p><span class="ph">Monday to Saturday, 10:00 &ndash; 19:00 IST</span></p>
+        </div>
+        <div class="blk">
+          <h3>WhatsApp</h3>
+          <p><a href="https://wa.me/910000000000" target="_blank" rel="noopener"><span class="ph">+91 00000 00000</span></a><br>
+             Fastest route for a live enquiry.</p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="bm">Rutvik International</span>
+        <p>Trading and distribution of premium polyethylene, specialty polymer grades, PET and BOPP films for the flexible packaging, industrial, agricultural, hygiene and consumer goods sectors.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul class="foot-links">
+          <li><a href="#products">Products</a></li>
+          <li><a href="#applications">Applications</a></li>
+          <li><a href="#company">Company</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <!-- FILL: registered office address, direct line, domain email. -->
+        <p><span class="ph">Registered office address, city, PIN</span></p>
+        <ul class="foot-links">
+          <li><a href="tel:+910000000000"><span class="ph">+91 00000 00000</span></a></li>
+          <li><a href="mailto:sales@rutvikinternational.com">sales@rutvikinternational.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FILL: statutory registrations. These carry most of the trust weight. -->
+    <div class="regs">
+      <span>CIN <b class="ph">U00000XX0000PTC000000</b></span>
+      <span>GSTIN <b class="ph">00XXXXX0000X0XX</b></span>
+      <span>IEC <b class="ph">0000000000</b></span>
+    </div>
+
+    <div class="foot-base">
+      <p>&copy; <span id="year">2026</span> Rutvik International Private Limited</p>
+      <p>All grades subject to availability and confirmation</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="#contact/enquiry">WhatsApp enquiry</a>
+
+<script>
+(function () {
+  'use strict';
+
+  var views = document.querySelectorAll('.pageview');
+  var navLinks = document.querySelectorAll('.nav a');
+
+  function route() {
+    var raw = (location.hash || '#home').slice(1);
+    var parts = raw.split('/');
+    var slug = parts[0] || 'home';
+    var frag = parts[1];
+
+    var found = false;
+    Array.prototype.forEach.call(views, function (v) {
+      var match = v.getAttribute('data-view') === slug;
+      v.hidden = !match;
+      if (match) found = true;
+    });
+    if (!found) {
+      document.getElementById('v-home').hidden = false;
+      slug = 'home';
+    }
+
+    Array.prototype.forEach.call(navLinks, function (a) {
+      var href = a.getAttribute('href') || '';
+      if (href.slice(1).split('/')[0] === slug) {
+        a.setAttribute('aria-current', 'page');
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+
+    var target = frag && document.getElementById(frag);
+    if (target) {
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+
+  // Mobile menu, same behaviour as the real site.
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  if (burger && nav) {
+    burger.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  var year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  // The enquiry form is inert in the preview.
+  var form = document.getElementById('enquiry');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var sent = document.getElementById('sent');
+      if (sent) {
+        sent.textContent = 'Preview build \u2014 on the live site this opens WhatsApp with the enquiry composed.';
+        sent.hidden = false;
+      }
+    });
+  }
+})();
+</script>

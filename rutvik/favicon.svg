@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rutvik International">
+  <rect width="64" height="64" rx="6" fill="#0E5A4C"/>
+  <!-- three layers: a multilayer film structure -->
+  <rect x="16" y="17"   width="32" height="7" rx="1.5" fill="#F2F6F3"/>
+  <rect x="16" y="28.5" width="32" height="7" rx="1.5" fill="#F2F6F3" opacity=".70"/>
+  <rect x="16" y="40"   width="32" height="7" rx="1.5" fill="#F2F6F3" opacity=".42"/>
+</svg>

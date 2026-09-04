@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Rutvik International</title>
+<meta name="description" content="Request a quotation for polyethylene grades, PET or BOPP film. Send grade, tonnage, destination and Incoterm and we will quote the same working day.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html">
+      <span class="bm">Rutvik</span><span class="bs">International</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="products.html">Products</a>
+      <a href="applications.html">Applications</a>
+      <a href="company.html">Company</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-solid" href="#enquiry">Request a quotation</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="band band--first band--tight">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1 class="page-title">Send the grade and the tonnage.</h1>
+      <p class="page-lede">The six fields below are what we need to quote. Enquiries received on a working day are normally answered the same day.</p>
+    </div>
+  </section>
+
+  <section class="band band--tight">
+    <div class="wrap contact-grid">
+
+      <!--
+        FILL — form delivery. Pick one:
+        (a) Netlify Forms  — add  netlify  to the <form> tag, leave action empty.
+        (b) Formspree      — set  action="https://formspree.io/f/XXXXXXXX"  method="POST".
+        (c) Nothing        — leave action empty and set data-whatsapp below. The
+            form then hands a fully composed enquiry to WhatsApp on submit.
+        Also replace the data-whatsapp number with the real one.
+      -->
+      <form class="form" id="enquiry" action="" method="POST" data-whatsapp="910000000000" novalidate>
+
+        <div class="pair">
+          <div class="field">
+            <label for="grade">Grade or application <span class="req">*</span></label>
+            <input id="grade" name="grade" type="text" required placeholder="e.g. LLDPE C6 film grade, or stretch film">
+            <span class="err">Tell us the grade or what you are running.</span>
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity in MT <span class="req">*</span></label>
+            <input id="quantity" name="quantity" type="text" required placeholder="e.g. 42 MT">
+            <span class="err">A tonnage, even approximate, lets us quote.</span>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="field">
+            <label for="destination">Delivery port or city <span class="req">*</span></label>
+            <input id="destination" name="destination" type="text" required placeholder="e.g. Nhava Sheva, or Ahmedabad">
+            <span class="err">Where should the material land?</span>
+          </div>
+          <div class="field">
+            <label for="incoterm">Preferred Incoterm</label>
+            <select id="incoterm" name="incoterm">
+              <option value="Not decided">Not decided</option>
+              <option value="CIF">CIF</option>
+              <option value="CFR">CFR</option>
+              <option value="FOB">FOB</option>
+              <option value="DDP">DDP</option>
+              <option value="Ex-warehouse">Ex-warehouse</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="field">
+            <label for="timing">Required by</label>
+            <input id="timing" name="timing" type="text" placeholder="e.g. shipment in November">
+          </div>
+          <div class="field">
+            <label for="company">Company <span class="req">*</span></label>
+            <input id="company" name="company" type="text" required placeholder="Registered company name">
+            <span class="err">Please add your company name.</span>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="field">
+            <label for="name">Your name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" required autocomplete="name">
+            <span class="err">Please add your name.</span>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+91">
+            <span class="err">Please add a number we can reach you on.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input id="email" name="email" type="email" required autocomplete="email">
+          <span class="err">Please check the email address.</span>
+        </div>
+
+        <div class="field">
+          <label for="notes">Anything else</label>
+          <textarea id="notes" name="notes" placeholder="Layer structure, gauge, line type, target price, or a datasheet reference."></textarea>
+        </div>
+
+        <div class="form-foot">
+          <button class="btn btn-solid" type="submit">Send enquiry <span class="arw">&rarr;</span></button>
+          <p class="form-note">We use your details only to quote and follow up on this enquiry.</p>
+        </div>
+
+        <p class="sent" id="sent" hidden>Your enquiry has been composed in WhatsApp &mdash; press send there and we will pick it up.</p>
+      </form>
+
+      <aside class="contact-aside">
+        <div class="blk">
+          <h3>Sales enquiries</h3>
+          <!-- FILL: named people, direct numbers, domain email addresses. -->
+          <p><span class="ph">Name, designation</span><br>
+             <a href="tel:+910000000000"><span class="ph">+91 00000 00000</span></a><br>
+             <a href="mailto:sales@rutvikinternational.com">sales@rutvikinternational.com</a></p>
+        </div>
+        <div class="blk">
+          <h3>Accounts &amp; documentation</h3>
+          <p><span class="ph">Name, designation</span><br>
+             <a href="tel:+910000000000"><span class="ph">+91 00000 00000</span></a><br>
+             <a href="mailto:accounts@rutvikinternational.com">accounts@rutvikinternational.com</a></p>
+        </div>
+        <div class="blk">
+          <h3>Registered office</h3>
+          <p><span class="ph">Address line 1<br>Address line 2<br>City, State, PIN<br>India</span></p>
+        </div>
+        <div class="blk">
+          <h3>Working hours</h3>
+          <p><span class="ph">Monday to Saturday, 10:00 &ndash; 19:00 IST</span></p>
+        </div>
+        <div class="blk">
+          <h3>WhatsApp</h3>
+          <p><a href="https://wa.me/910000000000" target="_blank" rel="noopener"><span class="ph">+91 00000 00000</span></a><br>
+             Fastest route for a live enquiry.</p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="bm">Rutvik International</span>
+        <p>Trading and distribution of premium polyethylene, specialty polymer grades, PET and BOPP films for the flexible packaging, industrial, agricultural, hygiene and consumer goods sectors.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul class="foot-links">
+          <li><a href="products.html">Products</a></li>
+          <li><a href="applications.html">Applications</a></li>
+          <li><a href="company.html">Company</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><span class="ph">Registered office address, city, PIN</span></p>
+        <ul class="foot-links">
+          <li><a href="tel:+910000000000"><span class="ph">+91 00000 00000</span></a></li>
+          <li><a href="mailto:sales@rutvikinternational.com">sales@rutvikinternational.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="regs">
+      <span>CIN <b class="ph">U00000XX0000PTC000000</b></span>
+      <span>GSTIN <b class="ph">00XXXXX0000X0XX</b></span>
+      <span>IEC <b class="ph">0000000000</b></span>
+    </div>
+
+    <div class="foot-base">
+      <p>&copy; <span id="year">2026</span> Rutvik International Private Limited</p>
+      <p>All grades subject to availability and confirmation</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
